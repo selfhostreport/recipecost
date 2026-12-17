@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RecipeCost: what one candle actually costs you</title>
+<meta name="description" content="Enter a recipe, see the cost per unit, the price that holds your margin, and the profit on every candle. A free calculator for candle, soap and cosmetics makers.">
+<meta property="og:title" content="RecipeCost: what one candle actually costs you">
+<meta property="og:description" content="A free calculator for candle, soap and cosmetics makers. Cost per unit, price for your margin, profit per candle.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23211c17'/%3E%3Cpath d='M11 22V13h6a4.5 4.5 0 0 1 0 9z' fill='none' stroke='%23f7f1e6' stroke-width='2.2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="wordmark" href="#top">
+      <span class="wordmark-mark" aria-hidden="true">R</span>
+      <span class="wordmark-text">RecipeCost</span>
+    </a>
+    <nav class="site-nav" aria-label="Sections">
+      <a href="#calculator">Calculator</a>
+      <a href="#how">How it works</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-small btn-ink" href="#early">Early access</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero wrap">
+    <p class="eyebrow">For candle, soap and cosmetics makers</p>
+    <h1>You know what your candles sell for.<br><em>Do you know what they cost?</em></h1>
+    <p class="lede">RecipeCost turns a recipe into a unit cost, a price that holds your margin, and the profit on every candle you pour. Three minutes. No spreadsheet, no sign-up.</p>
+    <div class="hero-actions">
+      <a class="btn btn-ink" href="#calculator">Cost a recipe</a>
+      <a class="btn btn-quiet" href="#how">How it works</a>
+    </div>
+    <p class="micro">Free calculator, runs in your browser. Nothing you type leaves this page.</p>
+  </section>
+
+  <section class="section calculator-section" id="calculator">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">01 · The calculator</p>
+        <h2>Cost your batch.</h2>
+        <p class="section-lede">Amounts are for one batch. Enter what you paid for the pack and the size of the pack, and the cost follows. The recipe below is a typical 8&nbsp;oz soy candle, twelve to a batch. Change any number.</p>
+      </div>
+
+      <div class="calc" id="calc">
+        <div class="calc-inputs">
+          <div class="mat-head" aria-hidden="true">
+            <span>Material</span>
+            <span>Used</span>
+            <span>Pack size</span>
+            <span>Pack price</span>
+            <span>Cost</span>
+            <span></span>
+          </div>
+          <div id="material-rows"></div>
+
+          <div class="calc-footer">
+            <button class="link-btn" type="button" id="add-material">+ Add a material</button>
+            <button class="link-btn muted" type="button" id="reset-recipe">Reset to the sample recipe</button>
+          </div>
+
+          <div class="batch-row">
+            <label class="field">
+              <span class="field-label">Units per batch</span>
+              <input class="input" type="number" id="yield" value="12" min="1" step="1" inputmode="numeric">
+            </label>
+            <label class="field">
+              <span class="field-label">Other costs per batch <span class="opt">optional</span></span>
+              <span class="money-input"><span>$</span><input class="input" type="number" id="other" value="0" min="0" step="0.01" inputmode="decimal"></span>
+            </label>
+          </div>
+          <p class="micro micro-tight">Other costs cover labour, tape, or anything else you spend on the batch. Leave it at zero to see materials and packaging alone.</p>
+        </div>
+
+        <aside class="calc-results" id="calc-results" aria-live="polite">
+          <p class="result-label">Material cost per candle</p>
+          <p class="result-big" id="cost-per-unit">$5.06</p>
+          <p class="result-note" id="batch-total">$60.72 for the batch of 12</p>
+
+          <hr class="hair">
+
+          <div class="margin-block">
+            <div class="margin-head">
+              <label class="result-label" for="margin">Your target margin</label>
+              <output class="margin-value" id="margin-value" for="margin">65%</output>
+            </div>
+            <input type="range" id="margin" min="30" max="85" step="1" value="65">
+            <div class="margin-scale"><span>30%</span><span>85%</span></div>
+            <p class="margin-note">Margin is profit as a share of the price, not markup on cost.</p>
+          </div>
+
+          <p class="result-label">Price to charge</p>
+          <p class="result-big accent" id="price-per-unit">$14.46</p>
+
+          <div class="profit-row">
+            <span>Profit per candle</span>
+            <strong id="profit-per-unit">$9.40</strong>
+          </div>
+          <div class="profit-row">
+            <span>Profit on the batch</span>
+            <strong id="profit-batch">$112.80</strong>
+          </div>
+
+          <p class="result-foot">Materials and packaging only. Etsy and Shopify fees, shipping and your time are not in these numbers. Add them under other costs if you want them in.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="section why">
+    <div class="wrap why-grid">
+      <div class="why-left">
+        <p class="kicker">02 · Why this exists</p>
+        <h2>The spreadsheet works until it doesn't.</h2>
+        <p class="why-note">The arithmetic is not hard. The trouble is where it lives: in one file, on one laptop, in one column nobody else checks.</p>
+      </div>
+      <div class="why-right">
+        <ol class="why-list">
+          <li>
+            <h3>Your shop holds a price, not a recipe.</h3>
+            <p>Shopify stores one price per product. It has no idea your candle is 200&nbsp;g of wax, 20&nbsp;g of fragrance, a wick, a jar, a label and a box. When wax goes up four dollars a bag, nothing on your store changes.</p>
+          </li>
+          <li>
+            <h3>The sheet breaks when the business grows.</h3>
+            <p>It works for one product in one file. Then you add a second scent, copy a column, and the numbers are quietly wrong for a season. Nobody notices until a wholesale order loses money.</p>
+          </li>
+          <li>
+            <h3>The apps that do this want your whole business.</h3>
+            <p>Stocksmith, formerly Craftybase, runs from $24 a month for a single sales channel to $99 a month for unlimited users, less if you pay for a year. It is built for stock, orders, accounting and tax. Most makers need one number, not an inventory system.</p>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="section how" id="how">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">03 · How it works</p>
+        <h2>Three minutes, once.</h2>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <span class="step-num">1</span>
+          <h3>Write the recipe</h3>
+          <p>Wax in grams, fragrance in grams, wick, jar, label, box. The same list you already keep in your head.</p>
+        </div>
+        <div class="step">
+          <span class="step-num">2</span>
+          <h3>Put in what you paid</h3>
+          <p>Pack price and pack size, once per material. A 5&nbsp;kg bag of wax for $42 is enough; the app does the division.</p>
+        </div>
+        <div class="step">
+          <span class="step-num">3</span>
+          <h3>Read the number</h3>
+          <p>Cost per unit, the price that holds your margin, profit per candle. When your supplier changes a price, you change one figure and the margin moves with it.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section early" id="early">
+    <div class="wrap early-inner">
+      <div class="early-copy">
+        <p class="kicker">04 · Early access</p>
+        <h2>Saved recipes and price alerts.</h2>
+        <p class="section-lede">The calculator forgets everything when you close the tab. The app keeps your recipes, remembers what you paid for each material, and emails you when a price you track starts eating your margin.</p>
+      </div>
+      <form class="early-form" id="early-form" novalidate>
+        <label class="field">
+          <span class="field-label">Your email</span>
+          <input class="input" type="email" id="early-email" name="email" placeholder="you@yourshop.com" autocomplete="email" required>
+        </label>
+        <button class="btn btn-ink" type="submit">Request early access</button>
+        <p class="micro micro-tight" id="early-status">One email when it opens. No list, no newsletter.</p>
+      </form>
+    </div>
+  </section>
+
+  <section class="section offer">
+    <div class="wrap offer-inner">
+      <div class="offer-copy">
+        <p class="kicker">05 · Done for you</p>
+        <h2>Not ready to trust a calculator?</h2>
+        <p class="section-lede">Send us your recipe and what you paid for each material. Within 24 hours you get back a cost sheet: cost per unit, the price that holds your margin, and the profit on every one, in a spreadsheet you keep and can edit.</p>
+        <p class="offer-price"><span>$19</span> one recipe, one sheet, 24 hours.</p>
+        <a class="btn btn-clay" id="offer-cta" href="#">Send a recipe</a>
+      </div>
+      <div class="offer-sheet" aria-hidden="true">
+        <div class="sheet-head">
+          <span>Cost sheet</span><span>8 oz soy candle</span>
+        </div>
+        <div class="sheet-row"><span>Soy wax, 2400 g</span><span>$20.16</span></div>
+        <div class="sheet-row"><span>Fragrance, 240 g</span><span>$18.24</span></div>
+        <div class="sheet-row"><span>Wicks, 12</span><span>$1.08</span></div>
+        <div class="sheet-row"><span>Jars, 12</span><span>$14.40</span></div>
+        <div class="sheet-row"><span>Labels, 12</span><span>$1.44</span></div>
+        <div class="sheet-row"><span>Boxes, 12</span><span>$5.40</span></div>
+        <div class="sheet-row total"><span>Batch of 12</span><span>$60.72</span></div>
+        <div class="sheet-row total"><span>Per candle</span><span>$5.06</span></div>
+        <div class="sheet-row result"><span>Price at 65% margin</span><span>$14.46</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section pricing" id="pricing">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">06 · Pricing</p>
+        <h2>One plan. One number.</h2>
+      </div>
+      <div class="price-card">
+        <div class="price-main">
+          <p class="price-amount"><span>$19</span> / month</p>
+          <p class="price-sub">Cancel any time. Prices in US dollars.</p>
+        </div>
+        <ul class="price-list">
+          <li>Unlimited recipes and materials</li>
+          <li>Cost per unit and price at your target margin</li>
+          <li>Saved material prices, updated in one place</li>
+          <li>An email when a tracked price moves your margin</li>
+          <li>Export the cost sheet as a spreadsheet</li>
+        </ul>
+        <div class="price-cta">
+          <a class="btn btn-ink" href="#early">Request early access</a>
+          <p class="micro micro-tight">Opens when the first recipes are in. You will not be charged before then.</p>
+        </div>
+      </div>
+      <p class="price-compare">If you need stock, orders, accounting and tax, an inventory suite is the right tool, and they charge $24 to $99 a month for it. This is not that. This is the cost of one candle, done properly.</p>
+    </div>
+  </section>
+
+  <section class="section faq" id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">07 · Questions</p>
+        <h2>Before you ask.</h2>
+      </div>
+      <div class="faq-list">
+        <details>
+          <summary>Is this another inventory app?</summary>
+          <p>No. It tracks no stock and no orders, and it does not connect to your shop. It answers one question: what does this product cost me, and what should I charge for it.</p>
+        </details>
+        <details>
+          <summary>Do I need Shopify or Etsy?</summary>
+          <p>No. Nothing connects. You can sell at markets, on Etsy, on your own site, or wholesale, and the cost per unit is the same number.</p>
+        </details>
+        <details>
+          <summary>Where do the pack prices come from?</summary>
+          <p>From your supplier, from the receipt, from the order confirmation. You enter it once per material. When the price changes, you change that one figure and every recipe using it moves.</p>
+        </details>
+        <details>
+          <summary>Does it include my time and platform fees?</summary>
+          <p>Not by default. The calculator counts materials and packaging, because that is the number most makers get wrong. Add labour and fees under other costs per batch when you want the full picture.</p>
+        </details>
+        <details>
+          <summary>Is my data saved?</summary>
+          <p>Not on this page. The calculator runs in your browser and sends nothing anywhere. When accounts open, recipes and material prices save to your account, and nothing else is collected.</p>
+        </details>
+        <details>
+          <summary>Why $19 a month?</summary>
+          <p>Because the alternative that does this properly costs $24 to $99 a month and asks you to run your whole business inside it. This is one job, priced for one job.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <a class="wordmark" href="#top"><span class="wordmark-mark" aria-hidden="true">R</span><span class="wordmark-text">RecipeCost</span></a>
+      <p class="footer-line">For people who pour, cut and mix by hand.</p>
+    </div>
+    <p class="footer-meta"><a id="footer-mail" href="#">hello@getrecipecost.com</a><br>© 2026 RecipeCost</p>
+  </div>
+</footer>
+
+<div class="mobile-bar" id="mobile-bar" role="group" aria-label="Your numbers">
+  <div class="mb-stats">
+    <div class="mb-item"><span>Per candle</span><strong id="mb-cost">$5.06</strong></div>
+    <div class="mb-item"><span>Price</span><strong id="mb-price">$14.46</strong></div>
+    <div class="mb-item"><span>Profit</span><strong id="mb-profit">$9.40</strong></div>
+  </div>
+  <button class="mb-jump" type="button" id="mb-jump" aria-label="See the full result">&#8595;</button>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

@@ -264,6 +264,8 @@ input[type="range"]::-moz-range-thumb {
   font-variant-numeric: tabular-nums;
 }
 
+.calc-note { margin-top: 18px; max-width: 560px; }
+
 .margin-note { font-size: 12px; line-height: 1.45; color: var(--muted); margin-top: 10px; max-width: 240px; }
 
 .profit-row {

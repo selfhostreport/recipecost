@@ -216,18 +216,6 @@ form.addEventListener("submit", function (e) {
     "&body=" + encodeURIComponent("Add me to early access: " + email + "\n\nWhat I make: ");
 });
 
-var offerBody =
-  "Recipe:\n" +
-  "- material, amount used per batch, pack price, pack size (one line each)\n\n" +
-  "Units per batch:\n" +
-  "What I currently charge:\n" +
-  "Where I sell (Etsy, markets, my own site):\n";
-
-document.getElementById("offer-cta").href =
-  "mailto:" + CONTACT_EMAIL +
-  "?subject=" + encodeURIComponent("Cost sheet — my recipe") +
-  "&body=" + encodeURIComponent(offerBody);
-
 document.getElementById("footer-mail").href = "mailto:" + CONTACT_EMAIL;
 document.getElementById("footer-mail").textContent = CONTACT_EMAIL;
 

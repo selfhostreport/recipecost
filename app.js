@@ -1,7 +1,5 @@
 /* RecipeCost calculator — everything runs in the browser, nothing is sent anywhere. */
 
-var CONTACT_EMAIL = "hello@getrecipecost.com";
-
 var SAMPLE = [
   { name: "Soy wax, 464", used: 2400, packSize: 5000, packPrice: 42.00 },
   { name: "Fragrance oil", used: 240, packSize: 500, packPrice: 38.00 },
@@ -28,11 +26,6 @@ function money(n) {
   return "$" + n.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
 }
 
-function rowCost(m) {
-  if (!(m.packSize > 0) || !(m.used > 0) || !(m.packPrice >= 0)) return 0;
-  return (m.packPrice * m.used) / m.packSize;
-}
-
 function round2(n) {
   return Math.round(n * 100) / 100;
 }
@@ -40,6 +33,15 @@ function round2(n) {
 function num(value) {
   var n = parseFloat(value);
   return isFinite(n) ? n : 0;
+}
+
+function rowCost(m) {
+  if (!(m.packSize > 0) || !(m.used > 0) || !(m.packPrice >= 0)) return 0;
+  return (m.packPrice * m.used) / m.packSize;
+}
+
+function escapeAttr(s) {
+  return String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
 
 function render() {
@@ -61,10 +63,6 @@ function render() {
     rowsEl.appendChild(row);
   });
   update();
-}
-
-function escapeAttr(s) {
-  return String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
 
 function update() {
@@ -109,44 +107,12 @@ rowsEl.addEventListener("click", function (e) {
   if (!btn) return;
   var i = parseInt(btn.getAttribute("data-remove"), 10);
   state.materials.splice(i, 1);
-  /* Phone summary bar: hidden while a field is being edited so it never covers it. */
-var bar = document.getElementById("mobile-bar");
-var calc = document.getElementById("calc");
-
-if (bar && calc) {
-  calc.addEventListener("focusin", function () { bar.classList.add("is-hidden"); });
-  calc.addEventListener("focusout", function () {
-    window.setTimeout(function () {
-      if (!calc.contains(document.activeElement)) bar.classList.remove("is-hidden");
-    }, 120);
-  });
-  document.getElementById("mb-jump").addEventListener("click", function () {
-    document.getElementById("calc-results").scrollIntoView({ behavior: "smooth", block: "start" });
-  });
-}
-
-render();
+  render();
 });
 
 document.getElementById("add-material").addEventListener("click", function () {
   state.materials.push({ name: "", used: 0, packSize: 0, packPrice: 0 });
-  /* Phone summary bar: hidden while a field is being edited so it never covers it. */
-var bar = document.getElementById("mobile-bar");
-var calc = document.getElementById("calc");
-
-if (bar && calc) {
-  calc.addEventListener("focusin", function () { bar.classList.add("is-hidden"); });
-  calc.addEventListener("focusout", function () {
-    window.setTimeout(function () {
-      if (!calc.contains(document.activeElement)) bar.classList.remove("is-hidden");
-    }, 120);
-  });
-  document.getElementById("mb-jump").addEventListener("click", function () {
-    document.getElementById("calc-results").scrollIntoView({ behavior: "smooth", block: "start" });
-  });
-}
-
-render();
+  render();
   var inputs = rowsEl.querySelectorAll('[data-field="name"]');
   if (inputs.length) inputs[inputs.length - 1].focus();
 });
@@ -159,23 +125,7 @@ document.getElementById("reset-recipe").addEventListener("click", function () {
   yieldEl.value = "12";
   otherEl.value = "0";
   marginEl.value = "65";
-  /* Phone summary bar: hidden while a field is being edited so it never covers it. */
-var bar = document.getElementById("mobile-bar");
-var calc = document.getElementById("calc");
-
-if (bar && calc) {
-  calc.addEventListener("focusin", function () { bar.classList.add("is-hidden"); });
-  calc.addEventListener("focusout", function () {
-    window.setTimeout(function () {
-      if (!calc.contains(document.activeElement)) bar.classList.remove("is-hidden");
-    }, 120);
-  });
-  document.getElementById("mb-jump").addEventListener("click", function () {
-    document.getElementById("calc-results").scrollIntoView({ behavior: "smooth", block: "start" });
-  });
-}
-
-render();
+  render();
 });
 
 yieldEl.addEventListener("input", function () {
@@ -192,32 +142,6 @@ marginEl.addEventListener("input", function () {
   state.margin = num(marginEl.value);
   update();
 });
-
-/* Early access: opens the visitor's mail app with the address ready to send.
-   Nothing is stored, and the page says so. */
-var form = document.getElementById("early-form");
-var status = document.getElementById("early-status");
-
-form.addEventListener("submit", function (e) {
-  e.preventDefault();
-  var email = document.getElementById("early-email").value.trim();
-  var ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-  if (!ok) {
-    status.textContent = "That address does not look complete. Check it and try again.";
-    status.style.color = "#a64b2a";
-    document.getElementById("early-email").focus();
-    return;
-  }
-  status.style.color = "";
-  status.textContent = "Opening your email app — send the message and we will reply from there.";
-  window.location.href =
-    "mailto:" + CONTACT_EMAIL +
-    "?subject=" + encodeURIComponent("RecipeCost early access") +
-    "&body=" + encodeURIComponent("Add me to early access: " + email + "\n\nWhat I make: ");
-});
-
-document.getElementById("footer-mail").href = "mailto:" + CONTACT_EMAIL;
-document.getElementById("footer-mail").textContent = CONTACT_EMAIL;
 
 /* Phone summary bar: hidden while a field is being edited so it never covers it. */
 var bar = document.getElementById("mobile-bar");
